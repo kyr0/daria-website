@@ -51,7 +51,8 @@ export function page(options: {
   <title>${esc(title)}</title>
   <meta name="author" content="${esc(person.name)}">
   <meta name="theme-color" content="#fcf7f0">
-  <link rel="icon" type="image/svg+xml" href="${root}assets/mark.svg">
+  <link rel="icon" type="image/png" sizes="96x96" href="${root}assets/icon-96.png">
+  <link rel="icon" type="image/svg+xml" href="${root}assets/favicon.svg">
   <link rel="apple-touch-icon" href="${root}assets/icon-180.png">
   ${head}
   <script>${themeInit}</script>
