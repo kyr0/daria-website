@@ -8,7 +8,7 @@ export const tr: Locale = {
   openGraph: "tr_TR",
   title: "Daria Homberg | Münih’te Serbest Almanca Öğretmeni",
   description:
-    "Münih’te yabancı dil olarak Almanca öğreten serbest öğretmen: okuma yazma, entegrasyon kursları, B1’e kadar Almanca, sınava hazırlık. Bana yazın.",
+    "Münih’te BAMF onaylı Almanca (DaF) öğretmeni: okuma yazma, B1’e kadar entegrasyon kursları, sınava hazırlık. 9 yıllık deneyim. Bana yazın.",
   keywords: [
     "Daria Homberg",
     "Münih Almanca öğretmeni",

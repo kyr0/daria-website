@@ -87,3 +87,5 @@ Wrap: EVERY lead becomes a test | .vae/VERIFY.py rule | one MEMORY line with BC,
 2026-12-19T13:16:09Z s=0e46a4f0 DONE fp=8982de253499 cov=92.0% paths=docs/ar/datenschutz.html,docs/ar/impressum.html,docs/ar/index.html,docs/datenschutz.html(+37)
 2026-12-19T13:16:09Z s=0e46a4f0 FINDING scripts/preview.ts:.wrap learn=none: Seen in the rendered images
 2026-12-19T13:16:09Z s=0e46a4f0 FINDING scripts/page.ts:icon learn=none: A matter of browser support
+2026-12-19T13:19:12Z s=0e46a4f0 DONE fp=a110d2ca68f7 cov=92.0% paths=docs/ar/index.html,docs/en/index.html,docs/es/index.html,docs/fa/index.html(+24)
+2026-12-19T13:19:12Z s=0e46a4f0 FINDING src/locales/*.ts:description learn=test: tests/static.test.ts fails for every language whose description lacks the current number

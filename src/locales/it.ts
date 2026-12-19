@@ -8,7 +8,7 @@ export const it: Locale = {
   openGraph: "it_IT",
   title: "Daria Homberg | Insegnante di tedesco a Monaco di Baviera",
   description:
-    "Insegnante freelance di tedesco a Monaco di Baviera: alfabetizzazione, corsi di integrazione, tedesco fino al B1, preparazione agli esami. Mi scriva.",
+    "Insegnante di tedesco abilitata dal BAMF a Monaco di Baviera: alfabetizzazione, corsi di integrazione fino al B1, preparazione esami. 9 anni di esperienza.",
   keywords: [
     "Daria Homberg",
     "insegnante di tedesco Monaco di Baviera",

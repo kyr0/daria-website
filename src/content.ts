@@ -27,7 +27,8 @@ export const person = {
   postalCode: "80999",
 };
 
-/** Full years as a freelance teacher, which she has been since June 2017. Every June adds one. */
+/** Full years as a freelance teacher, which she has been since June 2017. Every June adds one, here and in the
+ * description of every language. */
 export const yearsOfExperience = 9;
 
 /** The sticker on the portrait says hello in her languages, and so do the speech bubbles. */

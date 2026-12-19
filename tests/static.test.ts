@@ -209,6 +209,8 @@ test("search engines and link previews get complete, short enough data in every 
     // Longer titles and descriptions are cut in the results.
     expect(home.title.length, t.lang).toBeLessThanOrEqual(60);
     expect(meta("description")!.length, t.lang).toBeLessThanOrEqual(155);
+    // The description names the years as a word of its sentence, so a new number must reach every language.
+    expect(meta("description")).toMatch(new RegExp(`(^|\\D)${yearsOfExperience}\\D`));
     expect(meta("robots")).toStartWith("index, follow");
     expect(home.querySelector('link[rel="canonical"]')!.getAttribute("href")).toBe(address(t));
     // Search engines ignore language versions that do not name each other.

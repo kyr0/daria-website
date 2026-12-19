@@ -8,7 +8,7 @@ export const de: Locale = {
   openGraph: "de_DE",
   title: "Daria Homberg | Freiberufliche DaF-Dozentin in München",
   description:
-    "Freiberufliche Dozentin für Deutsch als Fremdsprache in München: Alphabetisierung, Integrationskurse, Deutsch bis B1, Prüfungsvorbereitung. Kurs anfragen.",
+    "DaF-Dozentin mit BAMF-Zulassung in München: Alphabetisierung, Integrationskurse bis B1, Prüfungsvorbereitung. 9 Jahre Erfahrung. Kurs anfragen.",
   keywords: [
     "Daria Homberg",
     "DaF-Dozentin München",

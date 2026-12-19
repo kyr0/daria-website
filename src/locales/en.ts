@@ -8,7 +8,7 @@ export const en: Locale = {
   openGraph: "en_GB",
   title: "Daria Homberg | Freelance German Teacher in Munich",
   description:
-    "Freelance teacher of German as a foreign language in Munich: literacy and integration courses, German up to B1, exam preparation. Ask about a course.",
+    "BAMF-approved German teacher (DaF) in Munich: literacy courses, integration courses up to B1, exam preparation. 9 years of experience. Ask about a course.",
   keywords: [
     "Daria Homberg",
     "German teacher Munich",

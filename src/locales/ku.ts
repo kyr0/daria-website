@@ -9,7 +9,7 @@ export const ku: Locale = {
   openGraph: "ku_TR",
   title: "Daria Homberg | Mamosteya serbest a almanî li Munîhê",
   description:
-    "Mamosteya serbest a almanî li Munîhê: kursên xwendin û nivîsandinê, kursên entegrasyonê, almanî heta B1, amadekariya ezmûnan. Ji min re binivîsin.",
+    "Mamosteya almanî bi destûra BAMF li Munîhê: kursên xwendin û nivîsandinê, kursên entegrasyonê heta B1, amadekariya ezmûnan. 9 sal tecrube.",
   keywords: [
     "Daria Homberg",
     "mamosteya almanî Munîh",

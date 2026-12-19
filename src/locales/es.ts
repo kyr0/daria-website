@@ -8,7 +8,7 @@ export const es: Locale = {
   openGraph: "es_ES",
   title: "Daria Homberg | Profesora autónoma de alemán en Múnich",
   description:
-    "Profesora autónoma de alemán como lengua extranjera en Múnich: alfabetización, cursos de integración, alemán hasta B1, preparación de exámenes. Escríbame.",
+    "Profesora de alemán (DaF) acreditada por el BAMF en Múnich: alfabetización, cursos de integración hasta B1, preparación de exámenes. 9 años de experiencia.",
   keywords: [
     "Daria Homberg",
     "profesora de alemán Múnich",
