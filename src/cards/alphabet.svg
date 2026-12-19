@@ -1,0 +1,16 @@
+<svg class="drawing" viewBox="0 0 320 176" aria-hidden="true" focusable="false">
+  <ellipse cx="164" cy="104" rx="152" ry="70" fill="var(--blotter)"/>
+  <!-- board on its stand -->
+  <path stroke="#8f5a35" stroke-width="7" stroke-linecap="round" d="m48 128-12 42M180 128l12 42"/>
+  <rect x="10" y="8" width="208" height="124" rx="5" fill="#b9794a"/><rect x="17" y="15" width="194" height="110" rx="2" fill="#23594a"/>
+  <g font-family="Schulschrift, cursive" font-size="21" text-anchor="middle" fill="#fff"><g fill="#ffdf3d"><text x="50" y="50">Aa</text></g><text x="111" y="50">Bb</text><text x="172" y="50">Cc</text><text x="50" y="82">Dd</text><text x="111" y="82">Ee</text><text x="172" y="82">Ff</text><text x="50" y="114">Gg</text><text x="111" y="114">Hh</text><text x="166" y="114">Ii</text></g>
+  <path fill="#a66b40" d="M10 130h208v6H10z"/><path fill="#fff6ec" d="M44 126h20v4H44z"/><path fill="#f7a8c0" d="M70 126h12v4H70z"/>
+  <!-- teacher -->
+  <g transform="matrix(-1.300 0 0 1.300 316 -7)">
+    <path fill="#a9482a" d="M14 62c-3-22 6-36 22-36s25 14 22 36c-1 10 3 15 4 22H10c1-7 5-12 4-22z"/>
+    <path fill="#e8628f" d="M10 136c0-34 9-49 26-49s26 15 26 49z"/><path fill="#eeb48f" d="M30 72h12v14a6 6 0 0 1-12 0z"/>
+    <circle cx="36" cy="58" r="17.500" fill="#f7caa9"/><path fill="#b9532f" d="M18 60c-3-18 6-27 19-27 12 0 20 10 17 27-5-3-8-9-9-14-7 6-17 8-21 5-1 4-3 7-6 9z"/>
+    <g fill="#2b2140"><ellipse cx="30" cy="60" rx="1.900" ry="2.500"/><ellipse cx="43" cy="60" rx="1.900" ry="2.500"/></g><path fill="#a52f4e" d="M31 66c2 4.500 9 4.500 11 0z"/><g fill="#f0899f" opacity=".6"><circle cx="25" cy="65" r="3"/><circle cx="47.500" cy="65" r="3"/></g>
+    <path stroke="#e8628f" stroke-width="10" stroke-linecap="round" fill="none" d="M54 100c8 1 13-5 18-14"/><circle cx="74" cy="82" r="5" fill="#f7caa9"/><path stroke="#8f5a35" stroke-width="2.200" stroke-linecap="round" d="m74 82 10-12"/>
+  </g>
+</svg>

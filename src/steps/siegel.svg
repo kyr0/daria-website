@@ -1,0 +1,6 @@
+<svg class="drawing" style="--wide: 5.5" viewBox="0 0 88 104" aria-hidden="true" focusable="false">
+  <path fill="#d9487d" d="M22 58 12 98l15-6 9 12 10-42zM66 58l10 40-15-6-9 12-10-42z"/>
+  <g fill="#f5b82e"><circle cx="73.0" cy="40.0" r="8"/><circle cx="70.1" cy="52.6" r="8"/><circle cx="62.1" cy="62.7" r="8"/><circle cx="50.5" cy="68.3" r="8"/><circle cx="37.5" cy="68.3" r="8"/><circle cx="25.9" cy="62.7" r="8"/><circle cx="17.9" cy="52.6" r="8"/><circle cx="15.0" cy="40.0" r="8"/><circle cx="17.9" cy="27.4" r="8"/><circle cx="25.9" cy="17.3" r="8"/><circle cx="37.5" cy="11.7" r="8"/><circle cx="50.5" cy="11.7" r="8"/><circle cx="62.1" cy="17.3" r="8"/><circle cx="70.1" cy="27.4" r="8"/><circle cx="44" cy="40" r="31"/></g>
+  <circle cx="44" cy="40" r="25.500" fill="#fff6ec"/><circle cx="44" cy="40" r="22.500" fill="none" stroke="#f5b82e" stroke-width="1.500"/>
+  <path fill="#d9487d" stroke="#d9487d" stroke-width="2" stroke-linejoin="round" d="M44.0 24.0L48.3 35.0L60.2 35.7L51.0 43.3L54.0 54.8L44.0 48.4L34.0 54.8L37.0 43.3L27.8 35.7L39.7 35.0z"/>
+</svg>

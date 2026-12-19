@@ -1,0 +1,6 @@
+<svg class="drawing" style="--wide: 8" viewBox="0 0 160 104" aria-hidden="true" focusable="false">
+  <circle cx="98" cy="52" r="50" fill="var(--lilac)"/>
+  <path fill="#26378f" d="M72 48h54v24c0 7-12 12-27 12s-27-5-27-12z"/><path fill="#3d52b8" d="M99 22 150 43 99 64 48 43z"/><path fill="#5f75da" d="M99 22 150 43l-6 2.500L99 27 54 45.500 48 43z"/>
+  <path fill="none" stroke="#f5b82e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" d="m99 43 37 8v19"/><path fill="#f5b82e" d="M133 68h6l3 16h-12z"/><circle cx="99" cy="43" r="3.500" fill="#f5b82e"/>
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round"><path stroke="var(--page)" stroke-width="21" d="m16 70 17 18 35-42"/><path stroke="#1f9d5b" stroke-width="13" d="m16 70 17 18 35-42"/></g>
+</svg>

@@ -1,0 +1,5 @@
+<path fill="#ffdcc2" d="M0 0h176v136H0z"/><circle cx="88" cy="70" r="62" fill="#ffe9d6"/>
+<path fill="#1c2a7c" d="M14 48h148v70H14z"/><path fill="#fff" d="M88 50C70 38 42 38 20 44v66c22-6 50-6 68 6 18-12 46-12 68-6V44c-22-6-50-6-68 6z"/><path fill="none" stroke="#c9c3dc" stroke-width="1.500" d="M88 50v66"/>
+<g font-family="Schulschrift, cursive" font-size="17" text-anchor="middle" fill="#1c2a7c"><text x="53" y="74">Buch</text></g><text x="123" y="74" font-size="17" font-weight="600" text-anchor="middle" fill="#d9487d" lang="ru">книга</text>
+<g fill="none" stroke="#c9c3dc" stroke-width="2" stroke-linecap="round"><path d="M30 86c14-3 32-3 47 2M30 95c14-3 32-3 47 2M100 88c14-5 32-5 47-2M100 97c14-5 32-5 47-2"/></g>
+<g fill="none" stroke-width="3.500" stroke-linecap="round" stroke-linejoin="round"><path stroke="#1c2a7c" d="M62 28c16-10 36-10 50-1m-8-6 9 7-10 4"/><path stroke="#d9487d" d="M114 36c-14 6-34 6-48 1m8 7-9-8 10-3" transform="translate(0 -1)"/></g>

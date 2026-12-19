@@ -1,0 +1,4 @@
+<path fill="#fff" d="M0 0h176v136H0z"/>
+<path fill="none" stroke="#b9d8f3" stroke-width="1.200" d="M0 22h176M0 46h176M0 70h176M0 94h176M0 118h176"/><path stroke="#f7a8c0" stroke-width="1.500" d="M20 0v136"/>
+<g font-family="Schulschrift, cursive" font-size="27" fill="#1c2a7c"><text x="28" y="46">A a</text><text x="96" y="46">B b</text><text x="28" y="94">C c</text><text x="96" y="94">D</text></g>
+<g transform="translate(124 93) rotate(38)"><path fill="#f7caa9" d="M0 0-8-18H8z"/><path fill="#1c2a7c" d="M0 0-2.700-6h5.400z"/><path fill="#d9487d" d="M-8-74H8v56H-8z"/><path fill="#e8628f" d="M-8-74h5v56h-5z"/><path fill="#b6306a" d="M4-74h4v56H4z"/><path fill="#c9c3dc" d="M-8-80H8v7H-8z"/><path fill="#f7a8c0" d="M-8-86a4 4 0 0 1 4-4h8a4 4 0 0 1 4 4v6H-8z"/></g>

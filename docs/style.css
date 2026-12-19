@@ -1,0 +1,2006 @@
+/* An exercise book that is fun to open: warm ruled paper, pink blotting paper, royal-blue ink, paper strips, taped index
+   cards and speech bubbles. Blue, red and green belong to der, die and das, and yellow to the verb and to a marked
+   link. Pink, apricot and lilac only decorate. */
+@font-face {
+  font-family: Schulschrift;
+  src: url("assets/playwrite-sas.woff2") format("woff2");
+  font-weight: 100 400;
+  font-display: swap;
+}
+/* Both faces must share weight and style: Chromium combines only equal descriptors into one family by range. */
+@font-face {
+  font-family: Commissioner;
+  src: url("assets/commissioner-latin.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2212;
+}
+@font-face {
+  font-family: Commissioner;
+  src: url("assets/commissioner-latin-ext.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+  unicode-range: U+0100-0130, U+0132-0151, U+0154-017F;
+}
+@font-face {
+  font-family: Commissioner;
+  src: url("assets/commissioner-cyrillic.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+@font-face {
+  font-family: Fraunces;
+  src: url("assets/fraunces-italic.woff2") format("woff2");
+  font-style: italic;
+  font-weight: 100 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: Fraunces;
+  src: url("assets/fraunces-latin-ext-italic.woff2") format("woff2");
+  font-style: italic;
+  font-weight: 100 900;
+  font-display: swap;
+  unicode-range: U+0100-0130, U+0132-0151, U+0154-017F;
+}
+/* Cyrillic and Arabic companions. They load only where their letters appear. The joined script of the cards continues as
+   Russian cursive and as Ruqʿah, the everyday handwriting of Arabic. Both run small, so they are enlarged to match. */
+@font-face {
+  font-family: Literata;
+  src: url("assets/literata-cyrillic-italic.woff2") format("woff2");
+  font-style: italic;
+  font-weight: 200 900;
+  font-display: swap;
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+@font-face {
+  font-family: "Marck Script";
+  src: url("assets/marck-script-cyrillic.woff2") format("woff2");
+  font-display: swap;
+  size-adjust: 132%;
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+@font-face {
+  font-family: Vazirmatn;
+  src: url("assets/vazirmatn-arabic.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+  unicode-range: U+0600-06FF, U+0750-077F, U+200C-200D, U+FB50-FDFF, U+FE70-FEFC;
+}
+/* Arabic has no italic. The descriptor only keeps the browser from slanting the letters itself. */
+@font-face {
+  font-family: "El Messiri";
+  src: url("assets/el-messiri-arabic.woff2") format("woff2");
+  font-style: italic;
+  font-weight: 400 700;
+  font-display: swap;
+  unicode-range: U+0600-06FF, U+0750-077F, U+200C-200D, U+FB50-FDFF, U+FE70-FEFC;
+}
+@font-face {
+  font-family: "Aref Ruqaa";
+  src: url("assets/aref-ruqaa-arabic.woff2") format("woff2");
+  font-display: swap;
+  size-adjust: 122%;
+  unicode-range: U+0600-06FF, U+0750-077F, U+200C-200D, U+FB50-FDFF, U+FE70-FEFC;
+}
+/* El Messiri lacks letters of Pashto. Urdu is read in Nastaliq, which also serves as the handwriting of Persian, Urdu and
+   Pashto on the cards. */
+@font-face {
+  font-family: Mirza;
+  src: url("assets/mirza-arabic.woff2") format("woff2");
+  font-style: italic;
+  font-weight: 600;
+  font-display: swap;
+  unicode-range: U+0600-06FF, U+0750-077F, U+200C-200D, U+FB50-FDFF, U+FE70-FEFC;
+}
+@font-face {
+  font-family: "Noto Nastaliq Urdu";
+  src: url("assets/noto-nastaliq-urdu-arabic.woff2") format("woff2");
+  font-style: oblique 0deg 20deg;
+  font-weight: 100 900;
+  font-display: swap;
+  unicode-range: U+0600-06FF, U+0750-077F, U+200C-200D, U+FB50-FDFF, U+FE70-FEFC;
+}
+/* The content is 72rem wide at most. On a smaller screen the room between the binding and
+   the content is as wide as the room on the other side. */
+:root {
+  --ring: clamp(1.25rem, 50% - 37rem, 3rem);
+  --start: max(2.125rem, 50% - 36rem);
+  --end: max(1rem, 50% - 36rem);
+}
+@media (min-width: 701px) {
+  :root {
+    --ring: clamp(2rem, 50% - 37rem, 3rem);
+    --start: max(3.5rem, 50% - 36rem);
+    --end: max(1.75rem, 50% - 36rem);
+  }
+}
+:root {
+  --display: Fraunces, Literata, "El Messiri", Georgia, serif;
+  --hand: Schulschrift, "Marck Script", "Aref Ruqaa", cursive;
+  --page: #fcf7f0;
+  --blotter: #fbd9e2;
+  --apricot: #ffdcc2;
+  --lilac: #e5daf9;
+  --mint: #f4f9f5;
+  --sky: #f4f8fc;
+  --snow: #fff;
+  --rose: #d9487d;
+  --tape: #f7a8c080;
+  --glow: #ffd92ee6;
+  --strip: #fff;
+  --marker: #ffdf3d;
+  --marker-ink: #1c2a7c;
+  --link-marker: #ffe98a;
+  --ink: #1c2a7c;
+  --text: #2f3459;
+  --soft: #5f5c7a;
+  --line: #e2d6d4;
+  --rule: #eee6f0;
+  --card: #fff;
+  --der: #2348cf;
+  --die: #c22a2a;
+  --das: #14734a;
+  --panel: #1c2a7c;
+  --button: #1c2a7c;
+  --button-text: #fff;
+  --button-hover: #2348cf;
+  --edge: 0 1px 0 #1c2a7c26, 0 8px 16px -9px #1c2a7c59;
+  --spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --burst: polygon(
+    50% 0%,
+    59.1% 10%,
+    71.7% 5%,
+    75.6% 17.9%,
+    89.1% 18.8%,
+    86.9% 32.2%,
+    98.7% 38.9%,
+    91% 50%,
+    98.7% 61.1%,
+    86.9% 67.8%,
+    89.1% 81.2%,
+    75.6% 82.1%,
+    71.7% 95%,
+    59.1% 90%,
+    50% 100%,
+    40.9% 90%,
+    28.3% 95%,
+    24.4% 82.1%,
+    10.9% 81.2%,
+    13.1% 67.8%,
+    1.3% 61.1%,
+    9% 50%,
+    1.3% 38.9%,
+    13.1% 32.2%,
+    10.9% 18.8%,
+    24.4% 17.9%,
+    28.3% 5%,
+    40.9% 10%
+  );
+  --check: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 12.500 5 5.500L20 5.500' stroke='%23fff' stroke-width='7'/%3E%3Cpath d='m5 12.500 5 5.500L20 5.500' stroke='%231f9d5b' stroke-width='4'/%3E%3C/svg%3E");
+  --flower: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='27' r='27'/%3E%3Ccircle cx='73' cy='50' r='27'/%3E%3Ccircle cx='50' cy='73' r='27'/%3E%3Ccircle cx='27' cy='50' r='27'/%3E%3Cpath d='M27 27h46v46H27z'/%3E%3C/svg%3E");
+  color-scheme: light;
+  font-family: Commissioner, Vazirmatn, "Segoe UI", system-ui, sans-serif;
+}
+:root:is([lang="fa"], [lang="ur"], [lang="ps"]) {
+  --hand: Schulschrift, "Noto Nastaliq Urdu", cursive;
+}
+:root[lang="ur"] {
+  --display: Fraunces, "Noto Nastaliq Urdu", serif;
+}
+:root[lang="ps"] {
+  --display: Fraunces, Mirza, serif;
+}
+:root[data-theme="dark"] {
+  --page: #211823;
+  --blotter: #482a3c;
+  --apricot: #5d3b35;
+  --lilac: #43365f;
+  --mint: #1e2224;
+  --sky: #1e212e;
+  --snow: #281f30;
+  --rose: #ff8db5;
+  --tape: #ff8db54d;
+  --glow: #e0a81f80;
+  --strip: #5f3a52;
+  --link-marker: #7a4668;
+  --ink: #fdf1f4;
+  --text: #e6d9e0;
+  --soft: #c0adba;
+  --line: #4a394c;
+  --rule: #42324a;
+  --card: #2e2233;
+  --der: #a9bcff;
+  --die: #ffa49b;
+  --das: #7fd8ab;
+  --panel: #2b3a96;
+  --button: #fdf1f4;
+  --button-text: #1c2a7c;
+  --button-hover: #ffdf3d;
+  --edge: 0 1px 0 #0006, 0 8px 16px -9px #000a;
+  color-scheme: dark;
+}
+* {
+  box-sizing: border-box;
+}
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 1.5rem;
+  -webkit-text-size-adjust: 100%;
+}
+body {
+  position: relative;
+  isolation: isolate;
+  margin: 0;
+  background: var(--page);
+  color: var(--text);
+  font-size: 1.0625rem;
+  line-height: 1.65;
+  overflow-wrap: break-word;
+}
+/* On a screen taller than the page, the footer stays at the bottom. */
+@media screen {
+  body {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+  }
+  main {
+    flex-grow: 1;
+  }
+}
+/* Ruled paper behind the top of the page. It drifts by one line and starts over, which reads as endless, and the
+   compositor moves the finished layer. */
+body::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0 0 auto;
+  height: 52rem;
+  background: repeating-linear-gradient(
+    transparent 0 30px,
+    color-mix(in srgb, var(--rose) 18%, transparent) 30px 32px
+  );
+  mask-image: linear-gradient(#000 30%, transparent);
+  pointer-events: none;
+}
+/* The wire binding of an exercise book, one drawing that repeats down to the end of the page. It takes the free margin
+   beside the content and is on the right where the script runs from right to left. */
+body::after {
+  content: "";
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: 0;
+  width: var(--ring);
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 44'%3E%3Crect x='29' y='13' width='14' height='21' rx='6' fill='%23fff' opacity='.3'/%3E%3Crect x='29.5' y='13' width='12.5' height='19.5' rx='5.5' fill='%23171c44' opacity='.72'/%3E%3Cg fill='none' stroke-linecap='round'%3E%3Cg stroke='%231c2a7c' stroke-width='5' opacity='.16'%3E%3Cpath d='M-6 21C6 13 24 14 35 22'/%3E%3Cpath d='M-6 30C6 22 24 23 35 29'/%3E%3C/g%3E%3Cg stroke='%238d8aa6' stroke-width='4.4'%3E%3Cpath d='M-6 18C6 10 24 11 35 19'/%3E%3Cpath d='M-6 27C6 19 24 20 35 26'/%3E%3C/g%3E%3Cg stroke='%23d9d7e6' stroke-width='2.4'%3E%3Cpath d='M-6 17.6C6 9.6 24 10.6 34.6 18.4'/%3E%3Cpath d='M-6 26.6C6 18.6 24 19.6 34.6 25.4'/%3E%3C/g%3E%3Cg stroke='%23fff' stroke-width='.9'%3E%3Cpath d='M0 13.6C9 9.6 20 10.4 29 14.4'/%3E%3Cpath d='M0 22.6C9 18.6 20 19.4 29 22.4'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E")
+    0 0 / 100% auto no-repeat round;
+  pointer-events: none;
+}
+[dir="rtl"] body::after {
+  scale: -1 1;
+}
+@media (prefers-reduced-motion: no-preference) {
+  body::before {
+    animation: drift 24s linear infinite;
+  }
+}
+@keyframes drift {
+  to {
+    transform: translateY(32px);
+  }
+}
+h1,
+h2,
+h3,
+p,
+ul,
+ol {
+  margin: 0;
+}
+ul,
+ol {
+  padding: 0;
+  list-style: none;
+}
+h1,
+h2,
+h3,
+strong {
+  color: var(--ink);
+}
+/* Links: a pink underline that grows into a highlighter on hover. */
+a:not(.button) {
+  color: inherit;
+  text-decoration: underline 1.5px var(--rose);
+  text-underline-offset: 0.22em;
+  background: linear-gradient(var(--link-marker), var(--link-marker)) 0 100% / 100% 0 no-repeat;
+  transition: background-size 0.25s;
+}
+a:not(.button):is(:hover, :focus-visible) {
+  background-size: 100% 45%;
+}
+:focus-visible {
+  outline: 3px solid var(--der);
+  outline-offset: 3px;
+  border-radius: 3px;
+}
+html:not(.js) .js-only {
+  display: none;
+}
+.sr,
+.skip:not(:focus) {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  white-space: nowrap;
+  clip-path: inset(50%);
+}
+.skip:focus {
+  position: fixed;
+  inset-block-start: 1rem;
+  inset-inline-start: 1rem;
+  z-index: 2;
+  padding: 0.75rem 1rem;
+  background-color: var(--page);
+}
+.wrap {
+  margin-inline: var(--start) var(--end);
+}
+.icon {
+  flex: none;
+  width: 1.2em;
+  height: 1.2em;
+}
+/* The serif italic of a magazine with soft corners. WONK stays off: its curled h and b read like other letters, which
+   people who are learning German would stumble over. */
+.brand,
+.statement,
+.contact h3,
+.section > h2,
+.entry h3,
+.steps h3,
+.legal h1 {
+  font-family: var(--display);
+  font-style: italic;
+  font-variation-settings:
+    "SOFT" 100,
+    "WONK" 0;
+}
+
+/* Masthead: language, name and view over a double rule, then the sections */
+.title-row {
+  display: grid;
+  /* Both sides keep room for the longest language name, so the name of the teacher stays in the middle. */
+  grid-template-columns: 1fr fit-content(calc(100% - 24rem)) 1fr;
+  align-items: center;
+  gap: 0.5rem 1.5rem;
+  padding-block: 1.1rem 0.75rem;
+  border-bottom: 3px double var(--ink);
+}
+.name {
+  text-align: center;
+}
+.role {
+  color: var(--soft);
+  font-size: 0.9375rem;
+  line-height: 1.35;
+  text-wrap: balance;
+}
+.masthead .brand {
+  color: var(--ink);
+  font-size: clamp(1.75rem, 4vw, 2.625rem);
+  font-weight: 500;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  text-decoration: none;
+  white-space: nowrap;
+}
+/* The language menu opens without script. Its names stand in their own languages. */
+.languages {
+  position: relative;
+  justify-self: start;
+  margin-inline-start: -0.8rem;
+}
+.languages summary {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-height: 2.75rem;
+  padding-inline: 0.8rem;
+  border-radius: 1.5rem;
+  color: var(--ink);
+  font-weight: 500;
+  white-space: nowrap;
+  list-style: none;
+  cursor: pointer;
+}
+.languages summary::-webkit-details-marker {
+  display: none;
+}
+.languages[open] summary,
+.languages summary:hover {
+  background: var(--blotter);
+}
+.chevron {
+  width: 1em;
+  height: 1em;
+  transition: rotate 0.35s var(--spring);
+}
+.languages[open] .chevron {
+  rotate: 180deg;
+}
+.languages ul {
+  position: absolute;
+  z-index: 3;
+  inset-block-start: calc(100% + 0.4rem);
+  inset-inline-start: 0;
+  display: grid;
+  grid-template-columns: repeat(2, auto);
+  max-height: calc(100vh - 5rem);
+  overflow-y: auto;
+  padding: 0.4rem;
+  border-radius: 1.1rem;
+  background: var(--card);
+  box-shadow:
+    0 0 0 1px var(--line),
+    var(--edge);
+}
+.languages li a {
+  display: block;
+  padding: 0.5rem 0.9rem;
+  border-radius: 0.8rem;
+  color: var(--ink);
+  font-weight: 500;
+  text-align: start;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.languages li a:is(:hover, :focus-visible) {
+  background: var(--link-marker);
+}
+.languages li a[aria-current] {
+  background: var(--blotter);
+}
+#theme {
+  justify-self: end;
+  display: grid;
+  place-items: center;
+  width: 3.25rem;
+  height: 3.25rem;
+  margin-inline-end: -0.75rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  cursor: pointer;
+  transition: rotate 0.5s var(--spring);
+}
+#theme .icon {
+  width: 1.75rem;
+  height: 1.75rem;
+}
+#theme:hover {
+  rotate: 25deg;
+}
+html:not(.js) #theme,
+[data-theme="light"] .sun,
+[data-theme="dark"] .moon {
+  display: none;
+}
+/* Both controls stand on the middle of the name. The role has a line of its own below it. */
+@media (min-width: 701px) {
+  .title-row {
+    row-gap: 0.1rem;
+  }
+  .name {
+    display: contents;
+  }
+  .masthead .brand {
+    grid-area: 1 / 2;
+    justify-self: center;
+  }
+  .role {
+    grid-area: 2 / 2;
+    text-align: center;
+  }
+  .languages {
+    grid-area: 1 / 1;
+  }
+  #theme {
+    grid-area: 1 / 3;
+    margin-block: -0.5rem;
+  }
+}
+.masthead nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem 0.9rem;
+  padding-block: 0.9rem 2.5rem;
+}
+/* Each link lies on a strip of correction tape. The strip leans a little and has torn ends, the word stays level. */
+.masthead nav a {
+  --lean: -1.6deg;
+  position: relative;
+  isolation: isolate;
+  padding: 0.3rem 0.95rem;
+  background: none;
+  color: var(--ink);
+  font-weight: 500;
+  text-decoration: none;
+  filter: drop-shadow(0 1px 1.5px #1c2a7c38);
+}
+.masthead nav a::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: var(--strip);
+  clip-path: polygon(
+    1% 6%,
+    30% 0,
+    68% 4%,
+    99% 1%,
+    97.5% 17%,
+    100% 31%,
+    98% 48%,
+    99.5% 66%,
+    97% 81%,
+    98.5% 97%,
+    62% 100%,
+    27% 96%,
+    0.5% 99%,
+    2.5% 83%,
+    0 69%,
+    2% 52%,
+    0.5% 35%,
+    3% 20%
+  );
+  rotate: var(--lean);
+  transition: rotate 0.35s var(--spring);
+}
+.masthead nav a:nth-child(3n + 2) {
+  --lean: 1.3deg;
+}
+.masthead nav a:nth-child(3n) {
+  --lean: -0.7deg;
+}
+.masthead nav a:nth-child(4n)::before {
+  scale: -1 1;
+}
+.masthead nav a:is(:hover, :focus-visible) {
+  --lean: 0deg;
+  background: none;
+}
+.masthead nav a:is(:hover, :focus-visible)::before {
+  background: var(--link-marker);
+}
+.article {
+  font-weight: 700;
+}
+.article.der {
+  color: var(--der);
+}
+.article.die {
+  color: var(--die);
+}
+.article.das {
+  color: var(--das);
+}
+
+/* The hero: the sentence lies on a sheet of blotting paper, cut into strips. */
+.hero {
+  position: relative;
+  padding: clamp(1.5rem, 4vw, 2.75rem);
+  border-radius: clamp(1.5rem, 4vw, 2.5rem);
+  background-color: var(--blotter);
+  background-image:
+    radial-gradient(color-mix(in srgb, var(--rose) 22%, transparent) 1.5px, transparent 2px),
+    radial-gradient(circle at 100% 0, var(--lilac) 13rem, transparent calc(13rem + 1px)),
+    radial-gradient(circle at 0 112%, var(--apricot) 15rem, transparent calc(15rem + 1px));
+  background-size:
+    22px 22px,
+    auto,
+    auto;
+}
+.sentence {
+  font-size: clamp(2rem, 5.3vw, 3.25rem);
+  font-weight: 700;
+  font-variation-settings:
+    "FLAR" 100,
+    "VOLM" 100;
+  line-height: 1.12;
+  letter-spacing: -0.018em;
+}
+.strip {
+  display: inline-block;
+  margin: 0 0 0.32em;
+  padding: 0.14em 0.28em 0.2em;
+  border: 0;
+  border-radius: 3px;
+  background: var(--strip);
+  box-shadow: var(--edge);
+  color: var(--ink);
+  font: inherit;
+  font-variation-settings: inherit;
+  letter-spacing: inherit;
+  text-align: left;
+  vertical-align: top;
+}
+/* Each strip keeps its own small tilt wherever it lies. */
+[data-part="wer"] {
+  rotate: -0.9deg;
+}
+[data-part="wie"] {
+  rotate: 1.1deg;
+}
+[data-part="wo"] {
+  rotate: 0.7deg;
+}
+[data-part="was"] {
+  rotate: -0.5deg;
+}
+.strip::before {
+  content: attr(data-label) / "";
+  display: block;
+  margin-bottom: 0.15rem;
+  font-size: max(0.875rem, 0.22em);
+  font-weight: 500;
+  font-variation-settings: normal;
+  letter-spacing: 0;
+  line-height: 1.4;
+}
+button.strip {
+  cursor: pointer;
+  transition:
+    rotate 0.35s var(--spring),
+    scale 0.35s var(--spring);
+}
+@media (hover: hover) {
+  button.strip:hover {
+    rotate: 0deg;
+    scale: 1.035;
+  }
+}
+.verb {
+  background: var(--marker);
+  color: var(--marker-ink);
+}
+.welcome {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 1.75rem 2.5rem;
+  margin-top: clamp(1.75rem, 3vw, 2.25rem);
+}
+.proof {
+  align-self: end;
+  display: grid;
+  justify-items: center;
+  gap: 1rem;
+}
+.years {
+  position: relative;
+  isolation: isolate;
+  color: var(--ink);
+  font-weight: 600;
+  line-height: 1.3;
+  text-align: center;
+}
+/* A wide yellow glow behind the number and its words. The logo lies above it. */
+.years::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: -3.25rem -3.25rem -3.5rem;
+  background: radial-gradient(
+    closest-side,
+    var(--glow),
+    color-mix(in srgb, var(--glow) 65%, transparent) 45%,
+    color-mix(in srgb, var(--glow) 22%, transparent) 75%,
+    transparent
+  );
+  pointer-events: none;
+}
+.years strong {
+  display: block;
+  font: italic 500 5rem/0.9 var(--display);
+  font-variant-numeric: lining-nums;
+}
+/* The logo keeps its own colours, shape and white ground in both views. */
+.approval {
+  position: relative;
+  margin: 0;
+  padding: 0.9rem 0.9rem 0.8rem;
+  border-radius: 0.9rem;
+  background: #fff;
+  box-shadow: var(--edge);
+  color: #1c2a7c;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  line-height: 1.35;
+  text-align: center;
+}
+.approval img {
+  display: block;
+  margin-inline: auto;
+}
+.approval figcaption {
+  text-wrap: balance;
+  max-width: 9.25rem;
+  margin: 0.5rem auto 0;
+}
+/* The photo has 250 pixels, so it stays small enough to look sharp. The flower hangs over the edge of the sheet. */
+.portrait {
+  position: relative;
+  width: 15.5rem;
+  margin-block-end: -5rem;
+  /* Room for the sticker */
+  margin-inline-end: 2.25rem;
+  filter: drop-shadow(0 10px 12px #1c2a7c40);
+}
+.portrait img {
+  display: block;
+  width: 100%;
+  height: auto;
+  mask: var(--flower) center / contain no-repeat;
+}
+.sticker {
+  position: absolute;
+  top: -1.9rem;
+  inset-inline-end: -2.9rem;
+  display: grid;
+  place-items: center;
+  width: 6.75rem;
+  height: 6.75rem;
+  padding: 0 0.9rem;
+  border: 0;
+  background: var(--lilac);
+  clip-path: var(--burst);
+  color: var(--ink);
+  font: inherit;
+  font-size: 1.125rem;
+  font-weight: 700;
+  line-height: 1.15;
+  text-align: center;
+  rotate: 12deg;
+}
+button.sticker {
+  cursor: pointer;
+  transition: rotate 0.5s var(--spring);
+}
+button.sticker:hover {
+  rotate: -8deg;
+}
+button.sticker:focus-visible {
+  outline: none;
+  background: var(--marker);
+  color: var(--marker-ink);
+}
+/* What the German sentence above means, for readers of the other languages */
+.gloss {
+  margin-bottom: 0.9rem;
+  color: var(--ink);
+  font-size: clamp(1.1875rem, 1.8vw, 1.4375rem);
+  font-weight: 700;
+  line-height: 1.35;
+}
+.lead {
+  color: var(--ink);
+  font-size: clamp(1.125rem, 1.6vw, 1.3125rem);
+  line-height: 1.5;
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.9rem 1.75rem;
+  margin-top: 1.4rem;
+}
+.button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-height: 3.1rem;
+  padding: 0.5rem 1.5rem;
+  border-radius: 2rem;
+  background: var(--button);
+  color: var(--button-text);
+  font-weight: 600;
+  text-decoration: none;
+  transition: rotate 0.35s var(--spring);
+}
+.button:hover {
+  background: var(--button-hover);
+  rotate: -2deg;
+}
+.more {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+/* Sections: each has a pale ground over the full width, and none has the ground of its neighbour. Each begins with a
+   curve that lies over the end of the one before, with a paler second curve behind it. */
+main {
+  overflow-x: clip;
+}
+.section,
+footer {
+  --wave: clamp(2.5rem, 7vw, 6.5rem);
+  position: relative;
+  isolation: isolate;
+  background-color: var(--page);
+}
+.section::after,
+footer::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: auto 0 calc(100% - 1px);
+  height: var(--wave);
+  background: var(--page);
+  mask: var(--curve) center / 100% 100% no-repeat;
+  pointer-events: none;
+}
+/* A section without a colour of its own keeps the cream of the page. Green and blue are as pale as that cream. Whatever
+   is paper-coloured inside of a section takes the colour of that section. */
+:is(#kinder, #dozentin, #sprachen, footer) {
+  --page: var(--snow);
+}
+#arbeitsweise {
+  --page: var(--mint);
+}
+#studium {
+  --page: var(--sky);
+}
+.section:nth-of-type(3n + 1),
+footer {
+  --curve: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 100' preserveAspectRatio='none'%3E%3Cpath opacity='.45' d='M0 28C250 84 470 84 750 42S1210-12 1440 18V101H0z'/%3E%3Cpath d='M0 58C240 102 430 108 710 70S1180 6 1440 44V101H0z'/%3E%3C/svg%3E");
+}
+.section:nth-of-type(3n + 2) {
+  --curve: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 100' preserveAspectRatio='none'%3E%3Cpath opacity='.45' d='M0 72C310 4 830-18 1440 46V101H0z'/%3E%3Cpath d='M0 94C380 24 900 8 1440 76V101H0z'/%3E%3C/svg%3E");
+}
+.section:nth-of-type(3n) {
+  --curve: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 100' preserveAspectRatio='none'%3E%3Cpath opacity='.45' d='M0 22C190-12 390-4 590 34S980 88 1180 54 1390 8 1440 14V101H0z'/%3E%3Cpath d='M0 50C180 12 390 16 580 54S970 106 1170 78 1390 36 1440 42V101H0z'/%3E%3C/svg%3E");
+}
+.section:nth-of-type(even)::before,
+.section:nth-of-type(even)::after {
+  scale: -1 1;
+}
+/* Where two coloured grounds meet, a lane of white runs between them along the same curve. */
+@media screen {
+  #unterricht,
+  #studium {
+    --lane: clamp(1.5rem, 4vw, 3.5rem);
+    margin-top: var(--lane);
+  }
+  #unterricht::before,
+  #studium::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: auto 0 100%;
+    height: calc(var(--wave) + var(--lane));
+    background: var(--snow);
+    mask:
+      var(--curve) top / 100% var(--wave) no-repeat,
+      linear-gradient(#000 0 0) bottom / 100% calc(var(--lane) + 1px) no-repeat;
+    pointer-events: none;
+  }
+}
+.section {
+  padding-block: clamp(2rem, 4.5vw, 3.5rem) calc(var(--wave) + clamp(2.5rem, 6vw, 4.5rem));
+  padding-inline: var(--start) var(--end);
+}
+#unterricht {
+  margin-top: calc(var(--wave) + var(--lane) + 3.5rem);
+  padding-top: clamp(5rem, 9vw, 6.5rem);
+}
+/* The most German of letters, as an outline in the margin. The paper-coloured fill hides where its curves overlap. */
+#unterricht > h2::before {
+  content: "ß" / "";
+  position: absolute;
+  z-index: -1;
+  top: -1rem;
+  inset-inline-start: calc(var(--start) + 24rem);
+  color: var(--page);
+  font: italic 400 17rem/1 var(--display);
+  font-variation-settings:
+    "SOFT" 100,
+    "WONK" 0;
+  paint-order: stroke fill;
+  -webkit-text-stroke: 3px color-mix(in srgb, var(--rose) 50%, var(--page));
+  rotate: 8deg;
+  pointer-events: none;
+}
+.section > h2 {
+  margin-bottom: 1.75rem;
+  font-size: clamp(2.5rem, 6vw, 3.75rem);
+  font-weight: 500;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+}
+.section > h2 .article {
+  font-weight: 600;
+}
+/* The headings of the other languages are longer, so the letter moves out of their way. */
+:root:not([lang="de"]) #unterricht > h2::before {
+  inset-inline-start: calc(var(--start) + 32rem);
+}
+.noun {
+  padding: 0 0.12em;
+  margin-inline-start: -0.04em;
+  background: linear-gradient(transparent 58%, var(--blotter) 58% 92%, transparent 92%);
+}
+/* The German heading beside a translated one */
+.german {
+  display: inline-block;
+  color: var(--soft);
+  font:
+    500 1.1875rem/1.3 Commissioner,
+    sans-serif;
+  font-variation-settings: normal;
+  letter-spacing: 0;
+}
+.section > h2 .german .article {
+  font-weight: 700;
+}
+h3,
+.note h2 {
+  font-size: 1.1875rem;
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+/* Vocabulary cards, ruled like index cards and held by tape. The text is written in the joined script that German
+   schools teach (Schulausgangsschrift). It starts on the second line, and its baseline sits on the rules. */
+.cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.75rem;
+}
+.card {
+  --row: 2.2rem;
+  --hue: var(--der);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: 0 1.75rem;
+  border-radius: 5px;
+  background: var(--card);
+  box-shadow:
+    0 0 0 1px var(--line),
+    var(--edge);
+  rotate: -1.2deg;
+  transition: rotate 0.45s var(--spring);
+}
+.card:nth-child(2) {
+  rotate: 0.9deg;
+}
+.card:nth-child(3) {
+  rotate: -0.6deg;
+}
+.card:hover {
+  rotate: 0deg;
+}
+.card::before {
+  content: "";
+  position: absolute;
+  top: -0.8rem;
+  left: calc(50% - 3rem);
+  width: 6rem;
+  height: 1.6rem;
+  background: var(--tape);
+  rotate: -3deg;
+}
+.card.die {
+  --hue: var(--die);
+}
+.card.das {
+  --hue: var(--das);
+}
+.card h3 {
+  margin-inline: -1.75rem;
+  padding: 1.6rem 1.75rem 0.75rem;
+  border-bottom: 2px solid var(--hue);
+  font-size: 1.375rem;
+  line-height: 1.3;
+}
+.plural {
+  color: var(--soft);
+  font-weight: 400;
+}
+.meaning {
+  display: block;
+  color: var(--soft);
+  font-size: 1.0625rem;
+  font-weight: 500;
+}
+.card > .text {
+  flex: 1;
+  margin-inline: -1.75rem;
+  padding: var(--row) 1.75rem;
+  background: repeating-linear-gradient(
+    transparent 0 calc(var(--row) - 1px),
+    var(--rule) calc(var(--row) - 1px) var(--row)
+  );
+  background-position-y: -0.65rem;
+  color: var(--ink);
+  font: 400 0.96875rem / var(--row) var(--hand);
+  word-spacing: 0.22em;
+}
+.card > .drawing {
+  max-width: 22rem;
+  margin: 0.9rem auto 1.4rem;
+}
+.range {
+  text-wrap: balance;
+  display: grid;
+  gap: 0.35rem;
+  padding-block: 1.1rem 1.5rem;
+  color: var(--soft);
+  font-size: 0.9375rem;
+}
+.scale {
+  --hue: var(--ink);
+  display: inline-grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 3px;
+  width: 100%;
+  max-width: 17rem;
+  font-size: 0.875rem;
+  line-height: 1.8;
+  text-align: center;
+}
+.card .scale {
+  --hue: var(--der);
+}
+.scale i {
+  border-radius: 1rem;
+  background: var(--rule);
+  color: var(--soft);
+  font-style: normal;
+}
+.scale .on {
+  background: var(--hue);
+  color: var(--page);
+  font-weight: 600;
+}
+.children {
+  display: grid;
+  grid-template-columns: minmax(0, 26rem) minmax(0, 1fr);
+  align-items: center;
+  gap: 2rem 2.75rem;
+}
+.drawing {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.say text {
+  fill: var(--ink);
+  font-size: 27px;
+  font-weight: 700;
+  text-anchor: middle;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .say {
+    animation: bob 4s ease-in-out infinite alternate;
+  }
+  .say.late {
+    animation-delay: -2s;
+  }
+}
+@keyframes bob {
+  to {
+    transform: translateY(6px);
+  }
+}
+.note {
+  display: flow-root;
+  padding: 1.85rem 2.1rem 2.1rem;
+  border-radius: 1.75rem;
+  background: var(--lilac);
+  color: var(--ink);
+}
+/* The map is a postage stamp in the corner, and the text flows around it. */
+.map {
+  float: inline-end;
+  width: 13rem;
+  height: auto;
+  margin-block: -0.35rem 0.9rem;
+  margin-inline: 1.75rem -0.35rem;
+  filter: drop-shadow(0 5px 7px #1c2a7c40);
+  rotate: 2.5deg;
+}
+.note p {
+  margin-top: 0.4rem;
+}
+
+/* The way of working: six steps in the order of a course, with outlined figures. The paper-coloured fill hides where
+   their curves overlap. */
+/* Each step has its figure, its title and its drawing in one line, all on the same middle, and the text below. Behind the
+   figure lies a large white disc, in which the title begins. The disc takes no room. Each drawing names its width. */
+.steps {
+  --disc: 8.75rem;
+  --line: 6.5rem;
+  --unit: 1rem;
+  --indent: 6.75rem;
+  --rest: 2.5rem;
+  counter-reset: step;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 3.5rem 4rem;
+  margin-top: 2.75rem;
+}
+.steps li {
+  counter-increment: step;
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template: minmax(var(--line), auto) auto / 3rem auto auto minmax(0, 1fr);
+  align-content: start;
+  align-items: center;
+  max-width: 40rem;
+}
+/* The drawing follows close behind the title. */
+.steps .drawing {
+  width: calc(var(--wide) * var(--unit));
+  margin-inline-start: 1.5rem;
+}
+.steps li::after {
+  content: "";
+  grid-area: 1 / 1 / 2 / 2;
+  position: absolute;
+  z-index: -1;
+  top: 50%;
+  inset-inline-start: 50%;
+  width: var(--disc);
+  margin: calc(var(--disc) / -2);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--snow);
+  box-shadow: 0 0.5rem 2rem #1c2a7c14;
+}
+.steps li::before {
+  --page: var(--snow);
+  text-align: center;
+  content: counter(step) / "";
+  color: var(--page);
+  font: italic 500 4rem/0.95 var(--display);
+  font-variation-settings:
+    "SOFT" 100,
+    "WONK" 0;
+  paint-order: stroke fill;
+  -webkit-text-stroke: 3px var(--rose);
+}
+/* Further lines of a long title start where the text below starts. */
+.steps h3 {
+  --hang: calc(var(--indent) - 3.6rem);
+  margin-inline-start: 0.6rem;
+  padding-block: 0.3rem;
+  padding-inline-start: var(--hang);
+  text-indent: calc(-1 * var(--hang));
+  /* A long title breaks early, so no gap opens before the drawing. */
+  max-width: 10.2em;
+  font-size: 1.75rem;
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+.steps p {
+  grid-column: 1 / -1;
+  margin-top: 0.3rem;
+  padding-inline: var(--indent) var(--rest);
+  text-wrap: pretty;
+}
+/* Two narrow columns, or one: smaller titles and drawings leave room for the long words of all languages. */
+@media (max-width: 1100px) {
+  .steps {
+    --unit: 0.8rem;
+    --indent: 4.75rem;
+    --rest: 1.25rem;
+  }
+  .steps h3 {
+    font-size: 1.5rem;
+  }
+}
+@media (max-width: 560px) {
+  .steps {
+    --disc: 7rem;
+    --line: 4.75rem;
+    --unit: 0.7rem;
+    --indent: 3.6rem;
+    --rest: 0.75rem;
+    row-gap: 2.5rem;
+  }
+  .steps .drawing {
+    margin-inline-start: 0.85rem;
+  }
+  .steps h3 {
+    font-size: clamp(1.1875rem, 6vw, 1.4375rem);
+  }
+}
+
+/* About: the statement runs large across the page, as a magazine sets a quote. */
+.statement {
+  max-width: 19em;
+  margin: 0 auto;
+  padding-block: 0.75rem 3rem;
+  color: var(--ink);
+  font-size: clamp(1.75rem, 4.4vw, 3rem);
+  font-weight: 400;
+  line-height: 1.12;
+  letter-spacing: -0.03em;
+  text-align: center;
+  text-wrap: balance;
+}
+/* The marks follow the language: „…“ in German, «…» in French. */
+.statement::before {
+  content: open-quote;
+}
+.statement::after {
+  content: close-quote;
+}
+.statement .article {
+  font-weight: 500;
+}
+.about {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 2.5rem 4.5rem;
+}
+.prose {
+  font-size: 1.125rem;
+  line-height: 1.7;
+  text-wrap: pretty;
+}
+.prose .article {
+  font-style: italic;
+}
+.prose p + p {
+  margin-top: 1rem;
+}
+.prose p:first-of-type::first-letter {
+  float: left;
+  margin: 0.4rem 0.6rem 0 0;
+  color: var(--rose);
+  font: italic 500 4.4rem/0.75 var(--display);
+}
+.strengths ul {
+  display: grid;
+  gap: 1.1rem;
+  margin-top: 1.1rem;
+}
+.strengths li {
+  position: relative;
+  padding-inline-start: 2.5rem;
+  line-height: 1.5;
+  text-wrap: pretty;
+}
+.strengths strong {
+  display: block;
+  font-size: 1.125rem;
+  font-weight: 600;
+  line-height: 1.35;
+}
+.strengths li::before {
+  content: "";
+  position: absolute;
+  inset-block-start: -0.05rem;
+  inset-inline-start: 0;
+  width: 1.75rem;
+  height: 1.75rem;
+  background: var(--rose);
+  mask: var(--flower) center / contain no-repeat;
+}
+.strengths li::after {
+  content: "";
+  position: absolute;
+  inset-block-start: 0.05rem;
+  inset-inline-start: 0.12rem;
+  width: 1.5rem;
+  height: 1.5rem;
+  background: var(--check) center / contain no-repeat;
+}
+
+/* Career and studies: a timeline with a vertical line. Dates stand left of the line, an icon sits on it. */
+.entry {
+  position: relative;
+  display: grid;
+  grid-template-columns: 12.5rem 3.25rem minmax(0, 1fr) 12rem;
+  column-gap: 1.75rem;
+  padding-bottom: 3rem;
+}
+.entry:last-child {
+  padding-bottom: 0;
+}
+.entry:not(:last-child)::before {
+  content: "";
+  position: absolute;
+  top: 3.75rem;
+  bottom: 0.5rem;
+  inset-inline-start: calc(12.5rem + 1.75rem + 1.625rem - 1px);
+  width: 2px;
+  border-radius: 1px;
+  background: color-mix(in srgb, var(--rose) 45%, transparent);
+}
+/* Each station has its own postage stamp, like the map above. */
+.stamp {
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(0 4px 6px #1c2a7c33);
+  rotate: 2deg;
+  transition: rotate 0.5s var(--spring);
+}
+.entry:nth-child(even) .stamp {
+  rotate: -2deg;
+}
+.entry:hover .stamp {
+  rotate: 0deg;
+}
+.dot {
+  display: grid;
+  place-items: center;
+  width: 3.25rem;
+  height: 3.25rem;
+  border-radius: 50%;
+  background: var(--blotter);
+  color: var(--ink);
+  transition: rotate 0.5s var(--spring);
+}
+.entry:nth-child(3n + 2) .dot {
+  background: var(--lilac);
+}
+.entry:nth-child(3n) .dot {
+  background: var(--apricot);
+}
+.entry .dot.active {
+  background: var(--button);
+  color: var(--button-text);
+}
+.entry:hover .dot {
+  rotate: -10deg;
+}
+.dot .icon {
+  width: 1.5rem;
+  height: 1.5rem;
+}
+.when {
+  padding-top: 0.75rem;
+  color: var(--ink);
+  line-height: 1.5;
+  text-align: end;
+}
+.when time {
+  white-space: nowrap;
+}
+.when span {
+  display: block;
+  color: var(--soft);
+}
+.now {
+  padding: 0.15rem 0.8rem 0.2rem;
+  border-radius: 1rem;
+  background: var(--blotter);
+}
+.flags {
+  position: absolute;
+  width: 0;
+  height: 0;
+}
+.flag {
+  display: inline-block;
+  width: 1.3125rem;
+  height: 0.9375rem;
+  margin-inline-end: 0.5rem;
+  border-radius: 3px;
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--ink) 30%, transparent);
+  fill: none;
+  vertical-align: -0.1em;
+}
+.keep {
+  white-space: nowrap;
+}
+.entry h3 {
+  padding-top: 0.35rem;
+  font-size: clamp(1.5rem, 3.2vw, 2.125rem);
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+.at {
+  margin-top: 0.3rem;
+}
+.entry ul {
+  margin-top: 0.6rem;
+}
+.entry li {
+  position: relative;
+  padding-inline-start: 1.5rem;
+}
+.entry li::before {
+  content: "";
+  position: absolute;
+  top: 0.8em;
+  inset-inline-start: 0;
+  width: 0.8rem;
+  height: 1.5px;
+  background: var(--rose);
+}
+.thesis {
+  margin-top: 0.6rem;
+}
+cite {
+  font-style: normal;
+}
+
+/* Languages: each one says hello in a speech bubble. */
+.bubbles {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1.5rem;
+  margin-bottom: 3.25rem;
+}
+.bubble {
+  --tone: var(--blotter);
+  position: relative;
+  padding: 1.35rem 1.5rem 1.5rem;
+  border-radius: 1.75rem;
+  background: var(--tone);
+  color: var(--ink);
+  line-height: 1.45;
+}
+.bubble:nth-child(2) {
+  --tone: var(--apricot);
+}
+.bubble:nth-child(3) {
+  --tone: var(--lilac);
+}
+.bubble::after {
+  content: "";
+  position: absolute;
+  top: calc(100% - 1px);
+  inset-inline-start: 2.25rem;
+  width: 1.6rem;
+  height: 1.35rem;
+  background: var(--tone);
+  clip-path: polygon(0 0, 100% 0, 0 100%);
+}
+.bubble > * {
+  display: block;
+}
+.greeting {
+  margin-bottom: 0.35rem;
+  font-size: 2.25rem;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: start;
+}
+caption {
+  padding-bottom: 1rem;
+  text-align: start;
+}
+th {
+  color: var(--ink);
+  font-weight: 600;
+  text-align: start;
+}
+th,
+td {
+  padding-block: 0.6rem;
+  padding-inline: 0 1.5rem;
+  border-top: 1px solid var(--line);
+}
+thead th {
+  border-top: 0;
+}
+td {
+  width: 17%;
+  color: var(--ink);
+  font-weight: 700;
+}
+.level {
+  white-space: nowrap;
+}
+.level::before {
+  content: "";
+  display: inline-block;
+  width: 1.4em;
+  height: 1.4em;
+  margin-inline-end: 0.3em;
+  background: var(--check) center / contain no-repeat;
+  vertical-align: -0.32em;
+}
+
+/* Contact */
+.contact {
+  position: relative;
+  padding: clamp(2.5rem, 6vw, 4rem) clamp(1.25rem, 5vw, 3rem);
+  border-radius: clamp(1.5rem, 4vw, 2.5rem);
+  background-color: var(--panel);
+  background-image: radial-gradient(#ffffff26 1.5px, transparent 2px);
+  background-size: 22px 22px;
+  color: #fff;
+  text-align: center;
+}
+.contact h3 {
+  color: inherit;
+  font-size: clamp(2.125rem, 5.5vw, 3.5rem);
+  font-weight: 500;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+.contact p {
+  max-width: 38rem;
+  margin: 1rem auto 0;
+}
+.contact .actions {
+  justify-content: center;
+  margin-top: 1.75rem;
+}
+.contact .button {
+  background: #fbd9e2;
+  color: #1c2a7c;
+}
+.contact .button:hover {
+  background: #ffdf3d;
+}
+.contact .address {
+  color: inherit;
+  font-weight: 600;
+  text-decoration-color: #ff8db5;
+  --link-marker: #d9487d;
+}
+.contact .sticker {
+  top: auto;
+  inset-inline-end: 2rem;
+  bottom: -2.4rem;
+  background: var(--apricot);
+}
+
+/* The colophon */
+.colophon {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: baseline;
+  gap: 0.75rem 2rem;
+  margin-top: 1rem;
+  padding-block: 1.25rem 2.5rem;
+  border-top: 3px double var(--ink);
+}
+footer nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.5rem;
+  justify-self: end;
+}
+.copyright {
+  color: var(--soft);
+  font-size: 0.9375rem;
+  text-wrap: balance;
+}
+
+/* Legal pages */
+.legal {
+  margin-inline: max(var(--start), 50% - 22rem) max(var(--end), 50% - 22rem);
+  padding-block: clamp(1.5rem, 4vw, 2.5rem) 5rem;
+}
+.legal h1 {
+  font-size: clamp(2.125rem, 6vw, 3.25rem);
+  font-weight: 500;
+  line-height: 1.15;
+  letter-spacing: -0.03em;
+  hyphens: auto;
+}
+.legal h2 {
+  margin-top: 2.25rem;
+  font-size: 1.3125rem;
+  line-height: 1.3;
+}
+.legal :is(p, address) {
+  margin-top: 0.75rem;
+  font-style: normal;
+}
+
+/* The Arabic script: its letters join, so no spacing may pull them apart and no letter may stand alone as an initial. Its marks
+   above and below need taller lines. The drawings keep their own direction. */
+svg text {
+  direction: ltr;
+}
+[dir="rtl"] .sentence,
+[dir="rtl"] .greeting,
+[dir="rtl"] address {
+  text-align: right;
+}
+[dir="rtl"] .bubble::after {
+  scale: -1 1;
+}
+/* The sticker is a German word with its own direction, so its side is named here. The logo stands on the other one. */
+[dir="rtl"] #greeting {
+  inset-inline: -2.2rem auto;
+}
+:is(:lang(ar), :lang(fa), :lang(ur), :lang(ps)) {
+  letter-spacing: 0 !important;
+  word-spacing: 0 !important;
+}
+:is(h1, h2, h3, .statement):is(:lang(ar), :lang(fa), :lang(ur), :lang(ps)) {
+  line-height: 1.45;
+}
+/* Nastaliq slopes downwards within every word. */
+[lang="ur"] :is(h1, h2, h3, .statement):lang(ur) {
+  line-height: 2;
+}
+.prose p:first-of-type:is(:lang(ar), :lang(fa), :lang(ur), :lang(ps))::first-letter {
+  float: none;
+  margin: 0;
+  color: inherit;
+  font: inherit;
+}
+
+@media (max-width: 1160px) {
+  /* The logo moves below the text. */
+  .welcome {
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+  .proof {
+    grid-column: 2;
+    justify-self: end;
+  }
+  .portrait {
+    grid-row: span 2;
+  }
+}
+@media (max-width: 1040px) {
+  .bubbles {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 2.25rem 1.5rem;
+  }
+  .cards {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2.25rem;
+    max-width: 36rem;
+  }
+  .children {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .drawing {
+    max-width: 26rem;
+  }
+}
+@media (max-width: 860px) {
+  .masthead nav {
+    gap: 0.5rem 0.6rem;
+  }
+  .masthead nav a {
+    padding-inline: 0.75rem;
+  }
+  .steps {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .about {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .entry {
+    grid-template: auto 1fr / 2.75rem minmax(0, 1fr) 10rem;
+    column-gap: 1rem;
+  }
+  .entry > * {
+    grid-column: 2;
+  }
+  .entry:not(:last-child)::before {
+    top: 3.25rem;
+    inset-inline-start: calc(1.375rem - 1px);
+  }
+  .stamp {
+    grid-area: 1 / 3 / span 2;
+  }
+  .dot {
+    grid-area: 1 / 1 / span 2;
+    width: 2.75rem;
+    height: 2.75rem;
+  }
+  .when {
+    padding-top: 0.55rem;
+    text-align: start;
+  }
+  .colophon {
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: center;
+  }
+  .copyright {
+    text-align: center;
+  }
+  footer nav {
+    justify-self: center;
+    justify-content: center;
+  }
+}
+@media (max-width: 420px) {
+  .languages li a {
+    padding-inline: 0.6rem;
+  }
+}
+@media (max-width: 700px) {
+  /* The name of the language and the name of the teacher do not fit beside each other. */
+  .title-row {
+    grid-template: "language view" "name name" / 1fr auto;
+    row-gap: 0.15rem;
+    padding-top: 0;
+  }
+  .languages {
+    margin-inline-start: -1.05rem;
+  }
+  .name {
+    grid-area: name;
+  }
+  .masthead .brand {
+    font-size: 2.125rem;
+  }
+  .entry {
+    grid-template: none / 2.75rem minmax(0, 1fr);
+  }
+  .stamp {
+    grid-area: auto / 2;
+    width: min(100%, 13rem);
+    margin-top: 1.25rem;
+  }
+  /* Beside the stamp a phone leaves room for single words only. */
+  .map {
+    float: none;
+    display: block;
+    margin: 0 auto 1.4rem;
+  }
+  .welcome {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .proof {
+    grid-column: auto;
+  }
+  .portrait {
+    grid-row: auto;
+    justify-self: center;
+    width: 13.5rem;
+    margin-block: 1.25rem 0.5rem;
+    margin-inline: 0;
+  }
+  .sticker {
+    inset-inline-end: -2.2rem;
+    width: 5.9rem;
+    height: 5.9rem;
+    font-size: 1rem;
+  }
+  #unterricht > h2::before {
+    inset-inline: auto 0.25rem !important;
+    font-size: 12rem;
+  }
+  .contact {
+    padding-bottom: 4.75rem;
+  }
+  .contact .sticker {
+    inset-inline-end: 0.75rem;
+  }
+  /* Four languages do not fit beside the skill, so every skill becomes a block that names them. */
+  .bubbles {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  thead {
+    position: absolute;
+    clip-path: inset(50%);
+  }
+  tr {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.2rem 1rem;
+    padding-block: 0.9rem;
+    border-top: 1px solid var(--line);
+  }
+  th,
+  td {
+    width: auto;
+    padding: 0;
+    border: 0;
+  }
+  tbody th {
+    grid-column: 1 / -1;
+  }
+  td {
+    display: flex;
+    justify-content: space-between;
+  }
+  .level::before {
+    width: 1.1em;
+    margin-inline-end: 0.1em;
+  }
+  td::before {
+    content: attr(data-language);
+    font-size: 0.9375rem;
+    color: var(--text);
+    font-weight: 400;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  * {
+    transition: none !important;
+  }
+}
+/* On paper the page is a plain profile to hand in with an application. */
+@media print {
+  /* Paper is white in both views, so the dark palette must not reach it. */
+  :root,
+  :root[data-theme="dark"] {
+    --page: #fff;
+    --blotter: #fff;
+    --apricot: #fff;
+    --lilac: #fff;
+    --mint: #fff;
+    --sky: #fff;
+    --snow: #fff;
+    --panel: #fff;
+    --card: #fff;
+    --rule: #fff;
+    --line: #bbb;
+    --ink: #000;
+    --text: #000;
+    --soft: #333;
+    --der: #2348cf;
+    --die: #c22a2a;
+    --das: #14734a;
+    color-scheme: light;
+  }
+  body {
+    font-size: 10.5pt;
+    line-height: 1.45;
+  }
+  body::before,
+  body::after,
+  #unterricht > h2::before,
+  .section::after,
+  footer::after,
+  .years::before,
+  .card::before,
+  .bubble::after,
+  .masthead,
+  .sticker,
+  .more,
+  .button,
+  footer nav {
+    display: none;
+  }
+  .sentence {
+    font-size: 22pt;
+  }
+  .strip {
+    margin: 0;
+    padding: 0;
+    background: none;
+    box-shadow: none;
+    color: #000;
+  }
+  .strip::before {
+    display: none;
+  }
+  .strip[class],
+  .card:nth-child(n) {
+    rotate: none;
+    box-shadow: none;
+  }
+  .card:nth-child(n) {
+    border: 1px solid var(--line);
+  }
+  .hero,
+  .contact {
+    padding: 0;
+    background-image: none;
+  }
+  .contact {
+    color: #000;
+    text-align: start;
+  }
+  .contact :is(p, .actions) {
+    margin-inline: 0;
+    justify-content: start;
+  }
+  .portrait {
+    width: 9rem;
+    margin: 0;
+  }
+  .wrap {
+    margin-inline: 0;
+  }
+  .section,
+  #unterricht {
+    margin-top: 0;
+    padding: 1.5rem 0 0;
+  }
+  .section > h2 {
+    margin-bottom: 0.75rem;
+    font-size: 20pt;
+  }
+  .statement {
+    padding-block: 0 1rem;
+    font-size: 16pt;
+    text-align: start;
+    margin: 0;
+  }
+  .prose,
+  .entry h3 {
+    font-size: inherit;
+  }
+  .entry h3 {
+    font-size: 13pt;
+  }
+  .steps li {
+    display: block;
+  }
+  .steps :is(h3, p) {
+    max-width: none;
+    margin-inline: 0;
+    padding: 0;
+    text-indent: 0;
+  }
+  .steps li::before,
+  .steps li::after,
+  .drawing,
+  .map,
+  .stamp,
+  .dot,
+  .entry:not(:last-child)::before {
+    display: none;
+  }
+  .entry {
+    grid-template-columns: 11rem minmax(0, 1fr);
+    padding-bottom: 1.1rem;
+  }
+  .entry > * {
+    grid-column: auto;
+  }
+  .when {
+    padding-top: 0;
+    text-align: start;
+  }
+  .now {
+    padding: 0;
+  }
+  .note {
+    padding: 0;
+  }
+  .bubble {
+    padding: 0;
+  }
+  .bubbles {
+    margin-bottom: 1rem;
+  }
+  .entry,
+  .card,
+  .bubble,
+  .contact,
+  tr {
+    break-inside: avoid;
+  }
+  h2,
+  h3 {
+    break-after: avoid;
+  }
+  .scale .on {
+    outline: 1px solid #000;
+    color: #000;
+    background: none;
+  }
+  .colophon {
+    margin-top: 1.5rem;
+  }
+}

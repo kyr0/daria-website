@@ -1,0 +1,12 @@
+<svg class="drawing" style="--wide: 8.25" viewBox="0 0 168 104" aria-hidden="true" focusable="false">
+  <!-- a Christmas tree, Easter eggs and a song -->
+  <path fill="#8f5a35" d="M78 84h12v14H78z"/>
+  <path fill="#2f8a66" d="m84 46 32 40H52z"/><path fill="#3a9d76" d="m84 28 26 34H58z"/><path fill="#4fb48b" d="m84 12 19 26H65z"/>
+  <path fill="none" stroke="#f5b82e" stroke-width="2.500" stroke-linecap="round" d="M69 36c10 5 20 4 28-2M63 59c14 6 28 5 40-3M58 81c18 5 36 4 51-4"/>
+  <g fill="#d9487d"><circle cx="77" cy="48" r="3.500"/><circle cx="95" cy="70" r="3.500"/><circle cx="72" cy="72" r="3.500"/></g><g fill="#ffdf3d"><circle cx="92" cy="47" r="3"/><circle cx="83" cy="66" r="3"/></g>
+  <path fill="#f5b82e" d="m84 2 2.800 6 6.600.7-4.900 4.400 1.400 6.500-5.900-3.300-5.900 3.300 1.400-6.500-4.900-4.400 6.600-.7z"/>
+  <path fill="#8cc9a8" d="M4 100c24-11 136-11 160 0v4H4z"/>
+  <g transform="rotate(-9 28 80)"><path fill="#f7a8c0" d="M28 60c8 0 13 12 13 21s-5 15-13 15-13-6-13-15 5-21 13-21z"/><path fill="none" stroke="#fff" stroke-width="3" stroke-linejoin="round" d="m15.500 79 5-4 5 4 5-4 5 4 5-4"/><path fill="none" stroke="#d9487d" stroke-width="2.500" d="M16 87h24"/></g>
+  <g transform="rotate(8 47 86)"><path fill="#a98be6" d="M47 69c6.500 0 10.500 9.500 10.500 17S53.500 98 47 98s-10.500-4.500-10.500-12S40.500 69 47 69z"/><g fill="#ffdf3d"><circle cx="43" cy="80" r="2"/><circle cx="51" cy="80" r="2"/><circle cx="47" cy="86" r="2"/><circle cx="41.500" cy="90" r="2"/><circle cx="52.500" cy="90" r="2"/></g></g>
+  <g fill="var(--rose)"><path d="M127 34l27-7v6l-27 7z"/><path d="M127 34h3.500v29H127zM150.500 28h3.500v28h-3.500z"/><ellipse cx="124" cy="63" rx="7" ry="5" transform="rotate(-20 124 63)"/><ellipse cx="147.500" cy="56" rx="7" ry="5" transform="rotate(-20 147.500 56)"/></g>
+</svg>

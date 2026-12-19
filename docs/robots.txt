@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://kyr0.github.io/daria-website/sitemap.xml
